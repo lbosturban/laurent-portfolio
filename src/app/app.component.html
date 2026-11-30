@@ -1,0 +1,38 @@
+<div class="site-shell" [class.light-mode]="!darkMode()">
+  <header class="topbar">
+    <div class="wordmark-wrap" style="border-radius: 20px; background-image: url(my-linkedin-banner.jpg); background-position-x: -350px; background-position-y: -110px; height: 100px; width: 888px;">
+      <a class="wordmark" routerLink="/" aria-label="Retour à l’accueil">
+        <span class="wordmark-mark">LB</span>
+        <span>Laurent BOST URBAN</span>
+      </a>
+    </div>
+
+    <nav aria-label="Navigation principale">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+      <a routerLink="/about" routerLinkActive="active">À-propos</a>
+      <a routerLink="/portfolio" routerLinkActive="active">Portfolio</a>
+      <a href="full_CV-DC_LBU_2026.pdf" target="_blank" rel="noreferrer">CV-complet</a>
+    </nav>
+
+    <button
+      class="theme-toggle"
+      [class.sun-mode]="darkMode()"
+      type="button"
+      (click)="toggleTheme()"
+      [attr.aria-label]="darkMode() ? 'Activer le thème clair' : 'Activer le thème sombre'"
+    >
+      {{ darkMode() ? '☼' : '☾' }}
+    </button>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <span>Laurent BOST URBAN</span>
+    <a href="https://github.com/lbosturban" target="_blank" rel="noreferrer">GitHub</a>
+    <span>Portfolio · 2026</span>
+  </footer>
+</div>
+

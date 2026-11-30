@@ -1,0 +1,903 @@
+:host {
+  display: block;
+  color: var(--text);
+  background: var(--bg);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  position: absolute;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.25rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 2.3rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.topbar nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.topbar nav a:hover,
+.footer a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 760px;
+  min-height: 100svh;
+  align-items: center;
+  padding: 8rem clamp(1.25rem, 10vw, 10rem);
+  isolation: isolate;
+  margin-top: -8rem;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 830px;
+  background: rgb(200, 200, 200, 0.20);
+  border-radius: 80px;
+  padding: 2.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.2rem;
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+}
+
+.hero-name {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+}
+
+.hero-role,
+.hero-intro {
+  max-width: 610px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.hero-intro {
+  margin: 1.2rem 0 2rem;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  color: var(--text);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.primary-link:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.hero-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.hero-shortcuts .primary-link {
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.solar-system {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  right: 10%;
+  width: min(78vw, 920px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  opacity: 0.72;
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border: 1px solid color-mix(in srgb, var(--text) 32%, transparent);
+  border-radius: 50%;
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 11%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff2c7, #ffab54 45%, #b74e60);
+  box-shadow: 0 0 90px 30px rgb(255 164 83 / 24%);
+}
+
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  border-radius: 50%;
+  box-shadow: inset -2px -3px 5px rgb(0 0 0 / 50%);
+}
+
+.planet[data-planet="mercury"] {
+  background: radial-gradient(circle at 32% 30%, #d3cec7, #8f8a84 55%, #45413d 90%);
+}
+
+.planet[data-planet="venus"] {
+  background: radial-gradient(circle at 32% 30%, #f8e8c0, #d9a95e 55%, #82532a 90%);
+}
+
+.planet[data-planet="earth"] {
+  background:
+    radial-gradient(circle at 62% 38%, #3f8f4f 0 14%, transparent 26%),
+    radial-gradient(circle at 42% 68%, #2f7a45 0 12%, transparent 22%),
+    radial-gradient(circle at 30% 28%, #a7dcf7 0 18%, transparent 32%),
+    radial-gradient(circle at 35% 35%, #6fc4f2, #1c62b0 62%, #0a2c66 92%);
+}
+
+.planet[data-planet="mars"] {
+  background: radial-gradient(circle at 32% 30%, #f0a37c, #c85a36 55%, #63251a 90%);
+}
+
+.planet[data-planet="jupiter"] {
+  background:
+    radial-gradient(circle at 30% 28%, rgb(255 244 219 / 55%), transparent 45%),
+    radial-gradient(circle at 63% 63%, #c9502e 0 8%, transparent 13%),
+    repeating-linear-gradient(
+      8deg,
+      #e8d3ae 0 11%,
+      #c49a67 11% 21%,
+      #e3c69a 21% 33%,
+      #a97b4f 33% 44%,
+      #e8d3ae 44% 56%,
+      #b9885c 56% 68%,
+      #dfc092 68% 82%,
+      #c49a67 82% 100%
+    );
+}
+
+.planet[data-planet="saturn"] {
+  background: radial-gradient(circle at 32% 30%, #f2dcad, #d3b077 58%, #83643a 92%);
+}
+
+.planet[data-planet="saturn"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 215%;
+  height: 58%;
+  border: 3px solid rgb(216 190 138 / 78%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+}
+
+.planet[data-planet="saturn"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 172%;
+  height: 44%;
+  border: 2px solid rgb(190 160 110 / 55%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+}
+
+.planet[data-planet="uranus"] {
+  background: radial-gradient(circle at 32% 30%, #dcf8f8, #8fd8dc 58%, #3a8fa0 92%);
+}
+
+.planet[data-planet="neptune"] {
+  background: radial-gradient(circle at 32% 30%, #a3c6ff, #3f6fd8 58%, #152e86 92%);
+}
+
+.planet[data-planet="pluto"] {
+  background:
+    radial-gradient(circle at 56% 62%, #f2e6d2 0 16%, transparent 26%),
+    radial-gradient(circle at 32% 30%, #e8dcc8, #b9a58c 58%, #63534a 92%);
+}
+
+.moon {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e8e4dc, #9a938a 75%);
+  box-shadow: inset -1px -1px 2px rgb(0 0 0 / 40%);
+}
+
+.moon:nth-of-type(1) { top: -60%; left: -50%; }
+.moon:nth-of-type(2) { top: 65%; left: 100%; }
+.moon:nth-of-type(3) { top: -25%; left: 120%; }
+.moon:nth-of-type(4) { top: 115%; left: 5%; }
+
+.asteroid-belt,
+.kuiper-belt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.asteroid-belt {
+  background: repeating-conic-gradient(
+    rgb(226 214 189 / 70%) 0deg 0.5deg,
+    transparent 0.5deg 3.2deg
+  );
+}
+
+.asteroid-belt.belt-one {
+  width: 54%;
+  -webkit-mask: radial-gradient(circle, transparent 63.5%, #000 64.5%, #000 76.5%, transparent 77.5%);
+  mask: radial-gradient(circle, transparent 63.5%, #000 64.5%, #000 76.5%, transparent 77.5%);
+  opacity: 0.55;
+}
+
+.asteroid-belt.belt-two {
+  width: 55.5%;
+  background: repeating-conic-gradient(
+    from 1.7deg,
+    rgb(198 178 138 / 65%) 0deg 0.4deg,
+    transparent 0.4deg 2.4deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 61.8%, #000 62.8%, #000 74.4%, transparent 75.4%);
+  mask: radial-gradient(circle, transparent 61.8%, #000 62.8%, #000 74.4%, transparent 75.4%);
+  opacity: 0.45;
+}
+
+.kuiper-belt {
+  background: repeating-conic-gradient(
+    rgb(214 224 235 / 60%) 0deg 0.5deg,
+    transparent 0.5deg 4.2deg
+  );
+}
+
+.kuiper-belt.kb-one {
+  width: 122%;
+  -webkit-mask: radial-gradient(circle, transparent 60.3%, #000 61.3%, #000 70.1%, transparent 71.1%);
+  mask: radial-gradient(circle, transparent 60.3%, #000 61.3%, #000 70.1%, transparent 71.1%);
+  opacity: 0.5;
+}
+
+.kuiper-belt.kb-two {
+  width: 125%;
+  background: repeating-conic-gradient(
+    from 2.3deg,
+    rgb(180 196 214 / 55%) 0deg 0.4deg,
+    transparent 0.4deg 3.4deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 58.8%, #000 59.8%, #000 68.4%, transparent 69.4%);
+  mask: radial-gradient(circle, transparent 58.8%, #000 59.8%, #000 68.4%, transparent 69.4%);
+  opacity: 0.35;
+}
+
+.starfield,
+.starfield::before,
+.starfield::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-image:
+    radial-gradient(1px 1px at 18% 25%, #fff 60%, transparent),
+    radial-gradient(2px 2px at 77% 20%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 68% 80%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 40% 73%, #fff 60%, transparent),
+    radial-gradient(2px 2px at 88% 56%, #fff 60%, transparent);
+  content: "";
+  opacity: 0.7;
+}
+
+.starfield::before {
+  transform: rotate(60deg);
+}
+
+.starfield::after {
+  transform: rotate(130deg);
+}
+
+.home-page {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.bg-stars {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background-repeat: repeat;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bg-stars.stars-far {
+  background-image:
+    radial-gradient(1px 1px at 25% 15%, rgb(255 255 255 / 70%) 50%, transparent),
+    radial-gradient(1px 1px at 75% 40%, rgb(255 255 255 / 55%) 50%, transparent),
+    radial-gradient(1px 1px at 45% 65%, rgb(200 220 255 / 50%) 50%, transparent),
+    radial-gradient(1px 1px at 85% 85%, rgb(255 255 255 / 45%) 50%, transparent),
+    radial-gradient(1px 1px at 10% 90%, rgb(255 255 255 / 40%) 50%, transparent);
+  background-size: 520px 520px;
+  opacity: 0.45;
+}
+
+.bg-stars.stars-near {
+  background-image:
+    radial-gradient(1.5px 1.5px at 30% 30%, rgb(255 255 255 / 80%) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 70% 75%, rgb(180 210 255 / 65%) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 15% 60%, rgb(255 255 255 / 60%) 50%, transparent),
+    radial-gradient(1.5px 1.5px at 60% 10%, rgb(255 230 200 / 55%) 50%, transparent);
+  background-size: 380px 380px;
+  opacity: 0.65;
+}
+
+.scroll-cue {
+  position: absolute;
+  z-index: 3;
+  bottom: 2rem;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  transform: translateX(-50%);
+  opacity: 0.9;
+}
+
+.scroll-cue div {
+  padding: 0.65rem 1.3rem;
+  border: 3px solid var(--accent);
+  border-radius: 99px;
+  text-wrap: nowrap;
+  animation: border-pulse 1.5s ease-in-out infinite;
+  background: rgb(200, 200, 200, 0.40);
+}
+
+.section-wrap {
+  position: relative;
+  width: min(1100px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: clamp(1rem, 12vw, 2rem);
+}
+
+.section-heading {
+  max-width: 600px;
+  margin-bottom: 5rem;
+  background: rgb(200, 200, 200, 0.20);
+  border-radius: 80px;
+  padding: 2.5rem;
+}
+
+.section-heading h2,
+.about h2,
+.projects h2,
+.contact h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.section-heading > p:last-child,
+.section-intro {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.journey-track {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.journey-track::before,
+.journey-progress {
+  position: absolute;
+  top: 0;
+  left: 2.15rem;
+  width: 2px;
+  content: "";
+}
+
+.journey-track::before {
+  height: 100%;
+  background: var(--line);
+}
+
+.journey-progress {
+  z-index: 1;
+  max-height: 100%;
+  background: var(--accent);
+  transition: height 100ms linear;
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.4rem 1fr;
+  align-items: start;
+  gap: clamp(1rem, 4vw, 3rem);
+  min-height: 190px;
+}
+
+.stop-planet {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 4.4rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.planet-sphere {
+  display: block;
+  width: 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e6d3af, #897866 65%, #413d4d);
+  box-shadow: inset -7px -5px 10px rgb(0 0 0 / 30%), 0 0 20px rgb(173 199 230 / 15%);
+}
+
+.stop:nth-of-type(2) .planet-sphere { background: linear-gradient(145deg, #ffd184, #b95d49); }
+.stop:nth-of-type(3) .planet-sphere { background: linear-gradient(145deg, #f1cfac, #947c75); }
+.stop:nth-of-type(4) .planet-sphere { background: linear-gradient(145deg, #f3aa7a, #ad4c43); }
+.stop:nth-of-type(5) .planet-sphere { width: 1.5rem; background: #b6a98f; }
+.stop:nth-of-type(6) .planet-sphere { width: 3rem; background: linear-gradient(145deg, #f4c77d, #ae7151); }
+.stop:nth-of-type(7) .planet-sphere { width: 2.6rem; background: linear-gradient(145deg, #ebd2aa, #a88c75); }
+.stop:nth-of-type(8) .planet-sphere { background: linear-gradient(145deg, #b4f0ed, #5791b0); }
+
+.stop-card {
+  max-width: 720px;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.stop-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stop-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.35rem;
+}
+
+.stop-card h3 .renamed {
+  font-size: 0.72em;
+  font-style: italic;
+}
+
+.stop-card > p:not(.stop-meta) {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.stop-type {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: clamp(2rem, 8vw, 7rem);
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1rem, 12vw, 2rem);
+}
+
+.about-copy {
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.skill-list span {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.projects {
+  border-top: 1px solid var(--line);
+  background: rgb(200, 200, 200, 0.20);
+  border-radius: 80px;
+  padding: 2.5rem;
+}
+
+.section-intro {
+  max-width: 650px;
+  margin: 1rem 0 2rem;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 90% 5%, rgb(105 158 194 / 20%), transparent 40%),
+    var(--surface);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.project-index {
+  color: var(--accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.project-card h3 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.project-card p {
+  max-width: 280px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  padding-right: 2rem;
+}
+
+.project-tags span {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.text-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-arrow {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  color: var(--accent);
+}
+
+.contact {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgb(200, 200, 200, 0.20);
+  border-radius: 80px;
+  padding: 2.5rem;
+  margin-top: 2rem;
+}
+
+.contact > p:not(.eyebrow) {
+  max-width: 480px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.contact-form {
+  position: relative;
+  z-index: 2;
+  width: min(520px, 100%);
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.75rem;
+  color: var(--text);
+  background: var(--bg);
+  font: inherit;
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact-form .primary-link {
+  width: fit-content;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.contact-form .primary-link:hover {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.form-notice {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.form-notice strong {
+  color: var(--text);
+}
+
+.form-confirmation {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.neptune {
+  position: absolute;
+  z-index: -1;
+  right: -12rem;
+  bottom: -20rem;
+  width: min(75vw, 650px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(185 242 255 / 75%), transparent 4%),
+    radial-gradient(circle at 38% 35%, #4c8fbd, #203b76 60%, #10192d 76%);
+  box-shadow: -30px -10px 100px rgb(91 159 225 / 20%);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1.25rem, 5vw, 5rem);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@keyframes border-pulse {
+  50% {
+    border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .topbar nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .hero {
+    min-height: 850px;
+    align-items: flex-start;
+    padding-top: 11rem;
+  }
+
+  .hero-copy {
+    padding: 1.5rem;
+    border-radius: 40px;
+  }
+
+  .hero-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .solar-system {
+    top: auto;
+    right: -16rem;
+    bottom: -8rem;
+    width: 32rem;
+    transform: none;
+    opacity: 0.75;
+  }
+
+  .scroll-cue {
+    bottom: 1.5rem;
+    width: max-content;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stop {
+    grid-template-columns: 3.2rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .stop-planet {
+    width: 3.2rem;
+  }
+
+  .journey-track::before,
+  .journey-progress {
+    left: 1.55rem;
+  }
+
+  .stop-card {
+    padding: 1.1rem;
+  }
+
+  .stop-meta {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero {
+    justify-content: center;
+  }
+
+  .hero-shortcuts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
