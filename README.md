@@ -3,7 +3,11 @@
 Portfolio personnel développé avec **Angular 22**, **TypeScript** et **CSS**.
 Le site présente mon parcours, mes compétences et mes projets publics GitHub.
 
-Lien de rendu : https://github/lbosturban/laurent-portfolio
+Lien de rendu : https://lbosturban.github.io/laurent-portfolio/
+
+Le déploiement est effectué automatiquement sur GitHub Pages après chaque push sur `main`, via le workflow
+[Deploy Angular app to GitHub Pages](./.github/workflows/deploy.yml). Dans les paramètres du dépôt, sélectionnez
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 ## Aperçu
 
